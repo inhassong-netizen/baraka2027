@@ -23,30 +23,49 @@
 
   var here = location.pathname.split("/").pop() || "index.html";
 
+  /* 키보드 사용자를 위한 '본문 바로가기' 링크 */
+  var main = document.querySelector("main");
+  if (main) {
+    if (!main.id) main.id = "main";
+    main.setAttribute("tabindex", "-1");
+    var skip = document.createElement("a");
+    skip.className = "skip-link";
+    skip.href = "#" + main.id;
+    skip.textContent = "본문 바로가기";
+    document.body.insertBefore(skip, document.body.firstChild);
+  }
+
   var header = document.getElementById("site-header");
   if (header) {
     header.className = "site-header";
     header.innerHTML =
       '<div class="wrap">' +
       '<a class="logo" href="index.html" aria-label="바라카작은도서관 홈">' + LOGO + "<b>바라카</b></a>" +
-      '<nav class="nav" id="nav">' +
+      '<nav class="nav" id="nav" aria-label="주 메뉴">' +
       NAV.map(function (n) {
         return '<a href="' + n.href + '"' + (here === n.href ? ' aria-current="page"' : "") + ">" + n.label + "</a>";
       }).join("") +
       "</nav>" +
       '<div class="header-tools">' +
       '<button class="theme-btn" type="button"></button>' +
-      '<span class="clock" aria-label="서울 현재 시각"></span>' +
+      '<span class="clock"></span>' +
       "</div>" +
       '<button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false">메뉴</button>' +
       "</div>";
 
     var nav = header.querySelector(".nav");
     var menuBtn = header.querySelector(".menu-btn");
-    menuBtn.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
+    function setMenu(open) {
+      nav.classList.toggle("open", open);
       menuBtn.setAttribute("aria-expanded", open);
       menuBtn.textContent = open ? "닫기" : "메뉴";
+    }
+    menuBtn.addEventListener("click", function () {
+      setMenu(!nav.classList.contains("open"));
+    });
+    /* Esc로 모바일 메뉴 닫기 */
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
     });
 
     var themeBtn = header.querySelector(".theme-btn");
@@ -79,6 +98,7 @@
     footer.className = "site-footer";
     footer.innerHTML =
       '<div class="wrap">' +
+      '<h2 class="sr-only">사이트 정보</h2>' +
       '<p class="big" aria-hidden="true">BARAKA</p>' +
       '<div class="cols">' +
       "<div><h3>" + S.fullName + "</h3><p>" + c.address + "</p><p>" + c.addressEn + "</p></div>" +

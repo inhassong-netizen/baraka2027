@@ -1,1 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><rect width="600" height="600" fill="#e3ecd9"/><rect x="140" y="200" width="320" height="240" rx="30" fill="#2f5d46"/><path d="M140 260h320" stroke="#f2c14e" stroke-width="10"/><g fill="#d9663b"><circle cx="200" cy="340" r="18"/><circle cx="260" cy="380" r="18"/><circle cx="320" cy="340" r="18"/><circle cx="380" cy="380" r="18"/></g><rect x="280" y="185" width="40" height="30" rx="8" fill="#f2c14e"/><text x="300" y="560" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#5f6b64">상품 사진으로 교체해 주세요</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="세계 패브릭 파우치 임시 그림">
+  <!-- 임시 그림: 실제 상품 사진이 오면 data/products.js 의 image 경로만 바꾸세요 -->
+  <rect width="600" height="600" fill="#E4E4DD"/>
+  <path d="M0 468H600" stroke="#2340D8" stroke-width="4" stroke-dasharray="14 10"/>
+  <ellipse cx="300" cy="462" rx="190" ry="14" fill="#000" opacity=".08"/>
+  <defs>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="6" fill="#2340D8"/><circle cx="26" cy="26" r="6" fill="#2340D8"/>
+    </pattern>
+    <clipPath id="body"><path d="M118 206h364v190a50 50 0 0 1-50 50H168a50 50 0 0 1-50-50z"/></clipPath>
+  </defs>
+  <!-- 천 조각 두 장을 이어 붙인 몸판 -->
+  <g clip-path="url(#body)">
+    <rect x="100" y="200" width="400" height="260" fill="#CDD6FF"/>
+    <rect x="300" y="200" width="200" height="260" fill="url(#dots)"/>  </g>
+  <path d="M300 206v240" stroke="#000" stroke-width="5"/>
+  <path d="M118 206h364v190a50 50 0 0 1-50 50H168a50 50 0 0 1-50-50z" fill="none" stroke="#000" stroke-width="7" stroke-linejoin="round"/>
+  <!-- 바늘땀 -->
+  <path d="M146 236v156a28 28 0 0 0 28 28h252a28 28 0 0 0 28-28V236" fill="none" stroke="#000" stroke-width="4" stroke-dasharray="12 9" stroke-linecap="round"/>
+  <!-- 지퍼 -->
+  <rect x="112" y="188" width="376" height="26" rx="8" fill="#fff" stroke="#000" stroke-width="7"/>
+  <path d="M126 201H474" stroke="#000" stroke-width="10" stroke-dasharray="4 6"/>
+  <rect x="404" y="178" width="34" height="22" rx="6" fill="#F5D547" stroke="#000" stroke-width="6"/>
+  <path d="M421 200v58" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="421" cy="268" r="12" fill="#F5D547" stroke="#000" stroke-width="6"/>
+  <text x="40" y="556" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="28" font-weight="600" fill="#4A4A46">사진 준비 중</text>
+</svg>

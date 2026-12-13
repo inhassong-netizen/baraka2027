@@ -1,0 +1,73 @@
+/*
+ * 상품 목록 — 새 상품을 추가하려면 아래 형식으로 한 덩어리를 복사해 붙여 넣으세요.
+ *
+ *  id            : 영문/숫자 고유값
+ *  name / nameEn : 상품명 (한국어 / 영어 — 해외 구매자에게 영어로 보입니다)
+ *  category      : "food" | "craft" | "goods" 중 하나 (아래 CATEGORIES 참고)
+ *  price         : 국내 판매가(원, 숫자). 모르면 null → "가격 준비 중"
+ *  priceUsd      : 해외 판매가(USD, 숫자). null 이면 해외 구매 버튼이 숨겨집니다
+ *  international : 해외 배송 가능 여부. 냉장/냉동 식품 등은 false 로 두세요
+ *  image         : 이미지 경로 (assets/img/... 또는 전체 URL)
+ *  imwebUrl      : 아임웹 상품 상세 페이지 주소. 비워 두면 쇼핑몰 메인으로 연결
+ *  maker/makerEn : 만든 사람/공동체 소개 한 줄
+ *  badge         : "BEST", "NEW" 등 (선택)
+ *  soldOut       : true 면 품절 표시
+ *  comingSoon    : true 면 "준비 중" 표시 (구매 버튼 비활성)
+ */
+window.CATEGORIES = [
+  { id: "all", label: "전체", en: "All" },
+  { id: "food", label: "푸드", en: "Food" },
+  { id: "craft", label: "핸드메이드", en: "Handmade" },
+  { id: "goods", label: "굿즈", en: "Goods" }
+];
+
+window.PRODUCTS = [
+  {
+    id: "itaewon-rabokki",
+    name: "이태원라볶이 밀키트",
+    nameEn: "Itaewon Rabokki Meal Kit",
+    category: "food",
+    price: null, // 스마트스토어 가격 확인 후 입력
+    priceUsd: null, // 식품은 해외 배송 규정 확인 전까지 해외 판매 안 함
+    international: false,
+    image: "assets/img/product-rabokki.svg",
+    imwebUrl: "",
+    maker: "이주여성들이 직접 만드는 바라카의 첫 소셜벤처 상품",
+    makerEn: "Our first social venture, made by migrant women",
+    badge: "BEST",
+    soldOut: false,
+    comingSoon: false
+  },
+  {
+    id: "handmade-pouch",
+    name: "세계 패브릭 파우치",
+    nameEn: "World Fabric Pouch",
+    category: "craft",
+    price: 18000,
+    priceUsd: 14,
+    international: true,
+    image: "assets/img/product-pouch.svg",
+    imwebUrl: "",
+    maker: "이주여성 공방에서 한 땀씩 만드는 핸드메이드 (예시 상품)",
+    makerEn: "Handmade stitch by stitch at our migrant women's workshop (sample)",
+    badge: "NEW",
+    soldOut: false,
+    comingSoon: true
+  },
+  {
+    id: "library-ecobag",
+    name: "바라카작은도서관 에코백",
+    nameEn: "Baraka Little Library Eco Bag",
+    category: "goods",
+    price: 22000,
+    priceUsd: 17,
+    international: true,
+    image: "assets/img/product-ecobag.svg",
+    imwebUrl: "",
+    maker: "판매 수익은 아이들의 배움 프로그램에 쓰입니다 (예시 상품)",
+    makerEn: "Proceeds support children's learning programs (sample)",
+    badge: "",
+    soldOut: false,
+    comingSoon: true
+  }
+];

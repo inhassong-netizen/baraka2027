@@ -68,7 +68,7 @@ GitHub 웹사이트에서 파일을 열고 연필(✏️) 아이콘으로 수정
   - **Enforce HTTPS** 체크
 - **쇼핑몰**: `shop.barakakorea.com` → 아임웹 (아임웹 관리자 → 도메인 연결 안내에 따라 CNAME 추가)
 
-> ⚠️ **도메인을 옮기기 전에 이미지부터 옮기세요.** 지금 홈·소개 페이지의 활동 사진은 기존 Weebly 사이트(`barakakorea.com/uploads/...`)에서 불러옵니다. 도메인이 GitHub로 넘어가면 이 사진들이 사라지므로, 사진을 `assets/img/` 로 내려받아 넣고 `config.js` 의 `imgBase` 를 `"assets/img/"` 로 바꿔야 합니다.
+> 활동 사진은 기존 Weebly 사이트에서 내려받아 `assets/img/photos/` 에 옮겨 두었습니다. 도메인을 GitHub로 옮겨도 사진은 그대로 보입니다. 새 사진은 이 폴더에 올리고 HTML에서 `data-img="파일명"` 으로 쓰면 됩니다.
 
 ---
 
@@ -108,6 +108,6 @@ GitHub 웹사이트에서 파일을 열고 연필(✏️) 아이콘으로 수정
 - [ ] 사업자등록번호, 통신판매업 신고번호, 정확한 상호 (`config.js` → 푸터에 법적 필수 표시)
 - [ ] 후원 계좌 (`support.html`)
 - [ ] 이태원라볶이 밀키트 가격·사진·아임웹 주소 (`data/products.js`)
-- [ ] 활동 사진을 `assets/img/` 로 옮기기
+- [x] 활동 사진을 `assets/img/photos/` 로 옮기기
 - [ ] SNS 주소 (`config.js` → `sns`)
 - [ ] 인사말 전문 (`about.html`)

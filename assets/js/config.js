@@ -23,8 +23,8 @@ window.SITE = {
     intlShippingUsd: 15
   },
 
-  // 기존 사이트 이미지 경로. 도메인을 GitHub로 옮기기 전에 이미지를 assets/img 로 옮겨야 합니다 (README 참고).
-  imgBase: "https://www.barakakorea.com/uploads/1/3/0/8/130872511/",
+  // 활동 사진 폴더. HTML의 data-img="파일명" 이 이 폴더에서 사진을 불러옵니다.
+  imgBase: "assets/img/photos/",
 
   contact: {
     address: "서울시 종로구 창신길 40-2 (2층)",

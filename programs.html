@@ -4,63 +4,80 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>사업 | 바라카작은도서관</title>
-  <meta name="description" content="바라카작은도서관 주요사업: 소셜벤처 이태원라볶이, 한국어·음악·미술·컴퓨터·체육 교실, 방과 후 도움반">
+  <meta name="description" content="바라카작은도서관 사업: 소셜벤처 이태원라볶이, 한국어·음악·미술·컴퓨터·체육 교실, 방과 후 도움반, 협력기관">
   <link rel="icon" href="assets/img/favicon.svg">
+  <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <header id="site-header"></header>
 
   <main>
-    <section class="page-hero">
-      <div class="container">
-        <div class="section-num">WHAT WE DO</div>
-        <h1>배움과 일자리로<br>함께 뿌리내리기</h1>
-        <p>바라카는 엄마와 아이가 함께 배우는 교실, 그리고 이주여성의 경제적 자립을 돕는 소셜벤처를 운영합니다.</p>
+    <section class="page-head">
+      <div class="wrap">
+        <h1>배우고,<br>일하고, 자리 잡기</h1>
+        <hr class="stitch">
+        <p>엄마와 아이가 함께 배우는 교실을 열고, 이주여성이 일해서 돈을 버는 소셜벤처를 운영합니다.</p>
+        <ul class="jump"><li><a href="#venture">이태원라볶이</a></li><li><a href="#classes">교실</a></li><li><a href="#partners">협력기관</a></li></ul>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="venture">
-          <div>
-            <div class="section-num" style="color:#fff">SOCIAL VENTURE</div>
-            <h2>소셜벤처<br>이태원라볶이</h2>
-            <p>이민자 여성들의 일자리 창출을 돕는 밀키트 사업입니다. 2021년 이주여성 경제자립을 위한 사회사업으로 시작해, 앞으로 이주민이 직접 만드는 상품군을 계속 늘려갈 예정입니다.</p>
-            <div class="hero-actions"><a class="btn btn-light" href="shop.html">숍에서 구매하기</a></div>
-          </div>
-          <img src="assets/img/product-rabokki.svg" alt="이태원라볶이 밀키트">
+    <section class="band band-white" id="venture">
+      <div class="wrap venture">
+        <div>
+          <h2>소셜벤처<br>이태원라볶이</h2>
+          <p>이주여성의 일자리를 만들려고 시작한 밀키트 사업입니다. 2021년 1월에 시작했고, 지금은 이주민이 만든 다른 상품도 하나씩 준비하고 있습니다.</p>
+          <div class="actions"><a class="btn" href="shop.html">숍에서 구매하기</a></div>
+        </div>
+        <img src="assets/img/product-rabokki.svg" alt="이태원라볶이 밀키트">
+      </div>
+    </section>
+
+    <section class="band band-dark" id="classes">
+      <div class="wrap">
+        <div class="band-title"><h2>교실</h2><p>이름을 누르면 내용이 열립니다.</p></div>
+        <div class="programs">
+          <details open>
+            <summary>한국어 교실<small>엄마와 아이</small></summary>
+            <div class="detail"><p>엄마들은 회화 중심으로 배웁니다. 아이들은 교과서를 읽고 수업을 따라가는 데 필요한 학습 언어를 배웁니다.</p>
+              <dl><dt>대상</dt><dd>이주여성, 이주배경 아동</dd></dl></div>
+          </details>
+          <details>
+            <summary>음악 교실<small>아이</small></summary>
+            <div class="detail"><p>피아노를 배우며 마음을 표현합니다. 낯선 환경에서 긴장한 아이들에게 정서적인 도움이 됩니다.</p>
+              <dl><dt>대상</dt><dd>이주배경 아동</dd><dt>내용</dt><dd>피아노</dd></dl></div>
+          </details>
+          <details>
+            <summary>미술 교실<small>아이</small></summary>
+            <div class="detail"><p>여러 재료로 그리고 만듭니다. 미술치료를 함께 하며 아이들의 이야기를 듣습니다.</p>
+              <dl><dt>대상</dt><dd>이주배경 아동</dd><dt>내용</dt><dd>미술, 미술치료 상담</dd></dl></div>
+          </details>
+          <details>
+            <summary>컴퓨터 교실<small>엄마와 아이</small></summary>
+            <div class="detail"><p>컴퓨터를 처음 다루는 법부터 기초 코딩까지 배웁니다.</p>
+              <dl><dt>대상</dt><dd>이주여성, 이주배경 아동</dd><dt>내용</dt><dd>컴퓨터 기초, 코딩 입문</dd></dl></div>
+          </details>
+          <details>
+            <summary>방과 후 도움반<small>아이</small></summary>
+            <div class="detail"><p>영어와 수학을 가르치고 학교 숙제를 함께 합니다.</p>
+              <dl><dt>대상</dt><dd>이주배경 아동</dd><dt>내용</dt><dd>영어, 수학, 과제 도움</dd></dl></div>
+          </details>
+          <details>
+            <summary>체육 교실<small>주말</small></summary>
+            <div class="detail"><p>주말마다 함께 몸을 움직이며 몸과 마음의 건강을 챙깁니다.</p>
+              <dl><dt>대상</dt><dd>이주배경 아동</dd><dt>시간</dt><dd>주말</dd></dl></div>
+          </details>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <div><div class="section-num">CLASSES</div><h2>바라카의 교실</h2></div>
-          <p>평일과 주말, 엄마와 아이들의 일상에 맞춰 다양한 교실이 열립니다.</p>
-        </div>
-        <div class="grid grid-3">
-          <div class="card"><div class="card-icon">🗣️</div><h3>한국어 교실</h3><p>여성들을 위한 회화 중심 수업과 아이들을 위한 학습언어 교육</p></div>
-          <div class="card"><div class="card-icon">🎹</div><h3>음악 교실</h3><p>피아노 교육을 통한 음악 교육과 정서적인 도움</p></div>
-          <div class="card"><div class="card-icon">🎨</div><h3>미술 교실</h3><p>다양한 재료를 이용한 미술교육, 미술치료를 통한 상담</p></div>
-          <div class="card"><div class="card-icon">💻</div><h3>컴퓨터 교실</h3><p>컴퓨터 기초 및 기본 코딩교육</p></div>
-          <div class="card"><div class="card-icon">📚</div><h3>방과 후 도움반</h3><p>영어, 수학 교육 및 학교 과제 돕기</p></div>
-          <div class="card"><div class="card-icon">⚽</div><h3>체육 교실</h3><p>신체와 정서적 건강을 돕기 위해 주말에 실시</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <div><div class="section-num">COLLABORATION</div><h2>협력기관 및 단체</h2></div>
-          <p>교육·복지·의료 분야의 여러 기관과 협력하고 있습니다.</p>
-        </div>
-        <div class="partners">
-          <span>(사)함께하는다문화네트워크</span><span>(사)글로벌상호문화연구소</span><span>SK 행복나눔재단</span>
-          <span>IMM 재단</span><span>용산교육복지센터</span><span>(사)한빛누리</span><span>희망씨</span><span>서울적십자병원</span><span>소망의료팀</span>
-        </div>
+    <section class="band band-white" id="partners">
+      <div class="wrap">
+        <div class="band-title"><h2>협력기관</h2><p>교육, 복지, 의료 분야의 기관들과 손잡고 일합니다.</p></div>
+        <ul class="partners">
+          <li>(사)함께하는다문화네트워크</li><li>(사)글로벌상호문화연구소</li><li>SK 행복나눔재단</li><li>IMM 재단</li>
+          <li>용산교육복지센터</li><li>(사)한빛누리</li><li>희망씨</li><li>서울적십자병원</li>
+        </ul>
       </div>
     </section>
   </main>

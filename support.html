@@ -3,58 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>후원 · 자원봉사 | 바라카작은도서관</title>
-  <meta name="description" content="바라카작은도서관 후원방법, 나눔신청, 자원봉사신청">
+  <title>후원 | 바라카작은도서관</title>
+  <meta name="description" content="바라카작은도서관 후원, 물품 나눔, 자원봉사 신청">
   <link rel="icon" href="assets/img/favicon.svg">
+  <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <header id="site-header"></header>
 
   <main>
-    <section class="page-hero">
-      <div class="container">
-        <div class="section-num">SUPPORT</div>
+    <section class="page-head">
+      <div class="wrap">
         <h1>어린 나무의<br>지지대가 되어 주세요</h1>
-        <p>후원, 나눔, 자원봉사, 그리고 착한 소비. 어떤 방식이든 아이들과 엄마들에게 큰 힘이 됩니다.</p>
+        <hr class="stitch">
+        <p>후원금, 물건, 시간, 장보기. 무엇으로 함께하든 아이들과 엄마들에게 힘이 됩니다.</p>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container grid grid-3">
-        <div class="card support-card" id="donate">
-          <div class="num">01</div>
-          <h3>정기 · 일시 후원</h3>
-          <p>후원금은 교실 운영, 교재, 아이들의 장학과 의료 지원에 쓰입니다.</p>
-          <div class="account">후원계좌 입력 필요<br><small style="font-weight:500">은행 / 계좌번호 / 예금주</small></div>
-          <a class="btn btn-primary" href="#" id="donate-mail">후원 문의하기</a>
-        </div>
-        <div class="card support-card" id="share">
-          <div class="num">02</div>
-          <h3>물품 나눔</h3>
-          <p>도서, 학용품, 악기, 생활용품 등 필요한 물품을 나눠 주세요. 미리 연락 주시면 필요한 품목을 안내해 드립니다.</p>
-          <a class="btn btn-outline" href="#" id="share-mail">나눔 신청하기</a>
-        </div>
-        <div class="card support-card" id="volunteer">
-          <div class="num">03</div>
-          <h3>자원봉사</h3>
-          <p>한국어, 교과, 예체능 수업 선생님과 행사 봉사자를 모십니다. 가진 재능을 아이들과 나눠 주세요.</p>
-          <a class="btn btn-outline" href="#" id="vol-mail">자원봉사 신청하기</a>
-        </div>
+    <section class="band" style="padding-top:clamp(40px,6vw,72px)">
+      <div class="wrap">
+        <ul class="ways">
+          <li id="donate">
+            <h3>후원금</h3>
+            <div>
+              <p>교실 운영과 교재, 아이들의 장학금과 의료 지원에 씁니다. 정기후원도, 한 번만 하는 후원도 받습니다.</p>
+              <div class="account">후원 계좌 준비 중 (은행 / 계좌번호 / 예금주)</div>
+            </div>
+            <a class="btn" id="donate-mail" href="#">후원 문의하기</a>
+          </li>
+          <li id="share">
+            <h3>물품 나눔</h3>
+            <p>책, 학용품, 악기, 생활용품을 나눠 주세요. 먼저 연락 주시면 지금 필요한 물건을 알려 드립니다.</p>
+            <a class="btn btn-ghost" id="share-mail" href="#">나눔 신청하기</a>
+          </li>
+          <li id="volunteer">
+            <h3>자원봉사</h3>
+            <p>한국어, 교과, 예체능을 가르칠 선생님과 행사를 도와줄 분을 찾습니다.</p>
+            <a class="btn btn-ghost" id="vol-mail" href="#">자원봉사 신청하기</a>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <section class="section section-alt">
-      <div class="container">
-        <div class="venture" style="background:var(--green)">
-          <div>
-            <div class="section-num" style="color:var(--sun)">GOOD CONSUMPTION</div>
-            <h2>사는 것만으로도<br>후원이 됩니다</h2>
-            <p style="color:#d6e3da">바라카 숍의 상품은 이주여성들이 만듭니다. 구매는 곧 일자리이고, 수익은 아이들의 배움으로 돌아갑니다. 해외에서도 PayPal로 구매할 수 있어요.</p>
-            <div class="hero-actions"><a class="btn btn-light" href="shop.html">숍 둘러보기</a></div>
-          </div>
-          <img src="assets/img/product-ecobag.svg" alt="바라카 에코백">
-        </div>
+    <section class="band band-thread manifesto">
+      <div class="wrap">
+        <h2>장보기도<br>후원이 됩니다</h2>
+        <p>바라카 숍의 상품은 이주여성들이 만듭니다. 구매하신 금액은 엄마들의 일자리와 아이들의 배움으로 돌아갑니다.</p>
+        <div class="actions"><a class="btn btn-on-dark" href="shop.html">숍 둘러보기</a></div>
       </div>
     </section>
   </main>

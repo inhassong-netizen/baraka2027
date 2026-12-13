@@ -16,7 +16,15 @@ assets/js/config.js   ← 연락처·사업자정보·아임웹 주소·PayPal �
 data/products.js      ← 상품 목록 (상품 추가는 여기서)
 assets/css/style.css  디자인
 assets/img/           이미지
+docs/DESIGN.md        디자인 기준 (색·글꼴·레퍼런스 분석·문구 규칙)
+.claude/skills/       Claude Code 스킬 (frontend-design, korean-humanizer, site-design-replication)
 ```
+
+### 함께 들어 있는 스킬
+Claude Code로 이 폴더를 열면 아래 스킬을 쓸 수 있습니다. 출처와 라이선스는 각 폴더에 있습니다.
+- `frontend-design` (anthropics/skills) — 흔한 AI 디자인 습관을 피하는 기준
+- `korean-humanizer` (dotoricode/korean-humanizer, MIT) — "AI 티 빼줘"로 한국어 문구 다듬기
+- `site-design-replication` (JDerekLomas/claude-code-skills, MIT) — 레퍼런스 사이트에서 디자인 토큰 뽑기
 
 ---
 

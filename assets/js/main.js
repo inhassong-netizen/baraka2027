@@ -1,20 +1,25 @@
-/* 공통 헤더·푸터를 모든 페이지에 넣습니다. 메뉴를 바꾸려면 NAV 배열만 고치세요. */
+/* 공통 헤더·푸터·다크 모드·서울 시각. 메뉴를 바꾸려면 NAV 배열만 고치세요. */
 (function () {
   var S = window.SITE || {};
   var NAV = [
     { href: "about.html", label: "소개" },
     { href: "programs.html", label: "사업" },
-    { href: "shop.html", label: "숍 · Shop" },
-    { href: "support.html", label: "후원", cta: true }
+    { href: "shop.html", label: "숍" },
+    { href: "support.html", label: "후원" }
   ];
 
+  /* 다크 모드: 저장된 선택 → 없으면 기기 설정 */
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem("theme"); } catch (e) {}
+  var theme = saved || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  root.setAttribute("data-theme", theme);
+
   var LOGO =
-    '<svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">' +
-    '<circle cx="20" cy="20" r="20" fill="#2f5d46"/>' +
-    '<path d="M20 31v-9" stroke="#fbf6ee" stroke-width="2.4" stroke-linecap="round"/>' +
-    '<circle cx="20" cy="16" r="7" fill="#f2c14e"/>' +
-    '<circle cx="14.5" cy="19.5" r="4.5" fill="#d9663b"/>' +
-    '<circle cx="25.5" cy="19.5" r="4.5" fill="#fbf6ee"/></svg>';
+    '<svg viewBox="0 0 32 32" aria-hidden="true">' +
+    '<circle cx="16" cy="16" r="16" fill="#2340d8"/>' +
+    '<path d="M7 19c4-7 14-7 18 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-dasharray="3.2 3"/>' +
+    '<circle cx="16" cy="12" r="2.6" fill="#fff"/></svg>';
 
   var here = location.pathname.split("/").pop() || "index.html";
 
@@ -22,50 +27,74 @@
   if (header) {
     header.className = "site-header";
     header.innerHTML =
-      '<div class="container">' +
-      '<a class="logo" href="index.html">' + LOGO +
-      '<span>' + S.name + '<small>LITTLE LIBRARY</small></span></a>' +
-      '<button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false">☰</button>' +
-      '<nav class="nav">' +
+      '<div class="wrap">' +
+      '<a class="logo" href="index.html" aria-label="바라카작은도서관 홈">' + LOGO + "<b>바라카</b></a>" +
+      '<nav class="nav" id="nav">' +
       NAV.map(function (n) {
-        var cls = [n.cta ? "nav-cta" : "", here === n.href ? "active" : ""].join(" ").trim();
-        return '<a href="' + n.href + '"' + (cls ? ' class="' + cls + '"' : "") + ">" + n.label + "</a>";
+        return '<a href="' + n.href + '"' + (here === n.href ? ' aria-current="page"' : "") + ">" + n.label + "</a>";
       }).join("") +
-      "</nav></div>";
-    var btn = header.querySelector(".menu-btn");
+      "</nav>" +
+      '<div class="header-tools">' +
+      '<button class="theme-btn" type="button"></button>' +
+      '<span class="clock" aria-label="서울 현재 시각"></span>' +
+      "</div>" +
+      '<button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false">메뉴</button>' +
+      "</div>";
+
     var nav = header.querySelector(".nav");
-    btn.addEventListener("click", function () {
+    var menuBtn = header.querySelector(".menu-btn");
+    menuBtn.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
-      btn.setAttribute("aria-expanded", open);
+      menuBtn.setAttribute("aria-expanded", open);
+      menuBtn.textContent = open ? "닫기" : "메뉴";
     });
+
+    var themeBtn = header.querySelector(".theme-btn");
+    function paintThemeBtn() { themeBtn.textContent = root.getAttribute("data-theme") === "dark" ? "밝게 보기" : "어둡게 보기"; }
+    paintThemeBtn();
+    themeBtn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      paintThemeBtn();
+    });
+
+    var clock = header.querySelector(".clock");
+    function tick() {
+      var t = new Date().toLocaleTimeString("ko-KR", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", hour12: false });
+      clock.textContent = "서울 " + t;
+    }
+    tick();
+    setInterval(tick, 30000);
   }
 
   var footer = document.getElementById("site-footer");
   if (footer) {
     var c = S.contact || {}, b = S.business || {}, sns = S.sns || {};
     var snsLinks = [
-      sns.instagram && '<li><a href="' + sns.instagram + '" target="_blank" rel="noopener">Instagram</a></li>',
-      sns.blog && '<li><a href="' + sns.blog + '" target="_blank" rel="noopener">Blog</a></li>',
-      sns.kakao && '<li><a href="' + sns.kakao + '" target="_blank" rel="noopener">KakaoTalk</a></li>'
+      sns.instagram && '<li><a href="' + sns.instagram + '" target="_blank" rel="noopener">인스타그램</a></li>',
+      sns.blog && '<li><a href="' + sns.blog + '" target="_blank" rel="noopener">블로그</a></li>',
+      sns.kakao && '<li><a href="' + sns.kakao + '" target="_blank" rel="noopener">카카오톡 채널</a></li>'
     ].filter(Boolean).join("");
     footer.className = "site-footer";
     footer.innerHTML =
-      '<div class="container"><div class="top">' +
-      '<div><div class="brand">' + S.fullName + '</div><p>' + S.tagline + '</p>' +
-      '<p>' + c.address + '<br>' + c.addressEn + '</p></div>' +
-      '<div><h4>바로가기</h4><ul>' +
-      '<li><a href="about.html">단체소개</a></li><li><a href="programs.html">주요사업</a></li>' +
-      '<li><a href="shop.html">숍 · Shop</a></li><li><a href="support.html">후원 · 자원봉사</a></li></ul></div>' +
-      '<div><h4>문의 · Contact</h4><ul>' +
-      '<li><a href="tel:' + c.phone + '">' + c.phone + '</a></li>' +
-      '<li><a href="mailto:' + c.email + '">' + c.email + '</a></li>' + snsLinks +
-      '</ul></div></div>' +
+      '<div class="wrap">' +
+      '<p class="big" aria-hidden="true">BARAKA</p>' +
+      '<div class="cols">' +
+      "<div><h3>" + S.fullName + "</h3><p>" + c.address + "</p><p>" + c.addressEn + "</p></div>" +
+      "<div><h3>둘러보기</h3><ul>" +
+      NAV.map(function (n) { return '<li><a href="' + n.href + '">' + n.label + "</a></li>"; }).join("") +
+      "</ul></div>" +
+      "<div><h3>연락하기</h3><ul>" +
+      '<li><a href="tel:' + c.phone + '">' + c.phone + "</a></li>" +
+      '<li><a href="mailto:' + c.email + '">' + c.email + "</a></li>" + snsLinks +
+      "</ul></div></div>" +
       '<div class="biz">' +
-      '<span>상호 ' + b.company + '</span><span>대표 ' + b.ceo + '</span>' +
-      '<span>사업자등록번호 ' + b.bizNo + '</span><span>통신판매업신고 ' + b.mailOrderNo + '</span>' +
-      '<span>개인정보보호책임자 ' + b.privacyOfficer + '</span><br>' +
-      '© ' + new Date().getFullYear() + ' ' + S.fullName + ' (Baraka Little Library). All rights reserved.' +
-      '</div></div>';
+      "<span>상호 " + b.company + "</span><span>대표 " + b.ceo + "</span>" +
+      "<span>사업자등록번호 " + b.bizNo + "</span><span>통신판매업신고 " + b.mailOrderNo + "</span>" +
+      "<span>개인정보보호책임자 " + b.privacyOfficer + "</span><br>" +
+      "© " + new Date().getFullYear() + " " + S.fullName + " (Baraka Little Library)" +
+      "</div></div>";
   }
 
   /* 기존 사이트 이미지: data-img="파일명" 을 imgBase 와 합칩니다 */

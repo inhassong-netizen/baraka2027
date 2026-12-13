@@ -92,5 +92,6 @@ PC(1280px), 모바일(375px), 다크 모드에서 5개 페이지를 모두 점�
 
 ### 협력기관 로고 (`assets/img/partners/`)
 - 로고는 흰 바탕 칩 위에 같은 높이로 둡니다. 다크 모드에서도 로고 원래 색이 그대로 보이게 하려는 것입니다. 기관 이름 글자는 로고와 상관없이 항상 표시합니다.
-- 출처: 함께하는다문화네트워크와 글로벌상호문화연구소는 기존 barakakorea.com에 있던 이미지에서 여백만 잘랐습니다. SK행복나눔재단은 skhappiness.org, 서울적십자병원은 rch.or.kr 사이트 상단 로고입니다.
-- IMM 재단, 용산교육복지센터, (사)한빛누리, 희망씨는 공식 로고를 찾지 못해 이름만 둡니다. 받으면 같은 폴더에 넣고 `index.html`, `programs.html`의 해당 `<li>`에 `<img class="partner-logo" ... alt="">`를 추가합니다.
+- 출처: 함께하는다문화네트워크, 글로벌상호문화연구소는 기존 barakakorea.com 이미지에서 여백만 잘랐습니다. 나머지는 각 기관 공식 사이트 상단 로고입니다: SK행복나눔재단 skhappiness.org, 서울적십자병원 rch.or.kr, 용산교육복지센터 yseduwith.com, 희망씨 hopec.co.kr, 한빛누리 thebrightfoundation.org(재단법인 한빛누리).
+- 한빛누리 로고는 세로로 길어서 `.partner-logo.is-tall`로 더 크게 둡니다.
+- IMM희망재단(immhope.org)은 사이트에 작은 흰색 아이콘만 있어 이름만 둡니다. IMM인베스트먼트 로고는 다른 회사라 쓰지 않았습니다. 재단에서 로고 파일을 받으면 같은 폴더에 넣고 `index.html`, `programs.html`의 해당 `<li>`에 `<img class="partner-logo" ... alt="">`를 추가합니다.

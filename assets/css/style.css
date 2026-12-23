@@ -175,7 +175,7 @@ time { display: block; font-size: 15px; color: var(--muted); }
 /* ---------- 협력기관 ---------- */
 .partners { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
 .partners li { background: var(--paper); min-height: 148px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; font-size: 15px; font-weight: 600; }
-.partner-logo { height: 52px; width: auto; max-width: 100%; object-fit: contain; background: #fff; padding: 8px 12px; border-radius: 4px; }
+.partner-logo { height: 52px; width: auto; max-width: 100%; min-width: 0; object-fit: contain; background: #fff; padding: 8px 12px; border-radius: 4px; }
 .partner-logo.is-tall { height: 78px; }
 .sub { font-size: 20px; margin: 44px 0 12px; }
 .name-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0 28px; }
@@ -393,7 +393,7 @@ figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
   .products { grid-template-columns: repeat(2, 1fr); gap: 36px 14px; }
   .buy { flex-direction: column; }
   .buy .btn { flex: none; }
-  .partners { grid-template-columns: repeat(2, 1fr); }
+  .partners { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .partners li { min-height: 130px; padding: 18px 12px; }
   .partner-logo { height: 46px; padding: 7px 10px; }
   .partner-logo.is-tall { height: 72px; }

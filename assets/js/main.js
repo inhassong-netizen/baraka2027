@@ -16,11 +16,8 @@
   var theme = saved || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   root.setAttribute("data-theme", theme);
 
-  var LOGO =
-    '<svg viewBox="0 0 32 32" aria-hidden="true">' +
-    '<circle cx="16" cy="16" r="16" fill="#25389a"/>' +
-    '<path d="M7 19c4-7 14-7 18 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-dasharray="3.2 3"/>' +
-    '<circle cx="16" cy="12" r="2.6" fill="#fff"/></svg>';
+  /* 로고: 전체 그림은 assets/img/logo.png, 메뉴에는 아랍어 부분(logo-mark.png)만 씁니다 */
+  var LOGO = '<img src="assets/img/logo-mark.png" alt="" width="180" height="103">';
 
   var here = location.pathname.split("/").pop() || "index.html";
 
@@ -94,7 +91,7 @@
       '<div class="wrap">' +
       '<h2 class="sr-only">사이트 정보</h2>' +
       '<div class="cols">' +
-      "<div><h3>" + S.fullName + "</h3><p>" + (S.tagline || "") + "</p><p>" + c.address + "</p><p>" + c.addressEn + "</p></div>" +
+      '<div><h3><img class="footer-logo" src="assets/img/logo.png" alt="' + S.fullName + '" width="607" height="150"></h3><p>' + (S.tagline || "") + "</p><p>" + c.address + "</p><p>" + c.addressEn + "</p></div>" +
       "<div><h3>둘러보기</h3><ul>" +
       NAV.map(function (n) { return '<li><a href="' + n.href + '">' + n.label + "</a></li>"; }).join("") +
       "</ul></div>" +

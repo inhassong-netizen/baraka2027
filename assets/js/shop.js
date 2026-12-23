@@ -47,20 +47,21 @@
       var blocked = p.soldOut || p.comingSoon;
       var state = p.soldOut ? '<span class="tag">품절</span>' : p.comingSoon ? '<span class="tag">준비 중</span>' : "";
       var badge = p.badge ? '<span class="tag left">' + esc(p.badge) + "</span>" : "";
-      var domesticUrl = p.imwebUrl || S.shopUrl;
+      var detailUrl = "product.html?id=" + encodeURIComponent(p.id);
+      var domesticUrl = p.imwebUrl || detailUrl; // 아임웹 연동 전에는 상세 페이지에서 주문 신청
       var intl = canIntl(p)
         ? '<button type="button" class="btn btn-paypal' + (blocked ? " is-disabled" : "") + '" data-buy="' + esc(p.id) + '"' + (blocked ? " disabled" : "") + ">Buy from abroad</button>"
         : '<span class="korea-only">국내 배송만<br>Korea only</span>';
       return (
         '<article class="product">' +
-        '<div class="product-img"><img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">' + badge + state + "</div>" +
+        '<div class="product-img"><a href="' + esc(detailUrl) + '" tabindex="-1" aria-hidden="true"><img src="' + esc(p.image) + '" alt="" loading="lazy"></a>' + badge + state + "</div>" +
         '<div class="product-info">' +
-        "<h3>" + esc(p.name) + "</h3>" +
+        '<h3><a href="' + esc(detailUrl) + '">' + esc(p.name) + "</a></h3>" +
         '<p class="en">' + esc(p.nameEn) + "</p>" +
         '<p class="price">' + krw(p.price) + (canIntl(p) ? "<small>" + usd(p.priceUsd) + "</small>" : "") + "</p>" +
         (p.maker ? '<p class="note">' + esc(p.maker) + "</p>" : "") +
         '<div class="buy">' +
-        '<a class="btn' + (blocked ? " is-disabled" : "") + '" href="' + esc(domesticUrl) + '" target="_blank" rel="noopener">국내 구매</a>' +
+        '<a class="btn' + (blocked ? " is-disabled" : "") + '" href="' + esc(domesticUrl) + '"' + (p.imwebUrl ? ' target="_blank" rel="noopener"' : "") + ">국내 구매</a>" +
         intl + "</div></div></article>"
       );
     }).join("");

@@ -13,6 +13,16 @@
  *  badge         : "BEST", "NEW" 등 (선택)
  *  soldOut       : true 면 품절 표시
  *  comingSoon    : true 면 "준비 중" 표시 (구매 버튼 비활성)
+ *
+ *  상세 페이지(product.html?id=상품id)에 쓰는 항목 — 모두 선택
+ *  images        : 사진 여러 장 ["경로1", "경로2"]. 없으면 image 한 장만 보입니다
+ *  options       : 옵션 [{ name: "2인분", price: 9900 }, { name: "4인분", price: 17900, soldOut: true }]
+ *                  옵션 price 가 있으면 그 값이 판매가가 됩니다
+ *  shippingKrw   : 국내 배송비(원). 0 이면 무료, null 이면 "주문 확인 후 안내"
+ *  freeShippingOver : 이 금액 이상이면 무료 배송 (원, 선택)
+ *  description   : 상품 설명 문단 ["첫 문단", "둘째 문단"]
+ *  info          : 표로 보일 정보 [{ label: "구성", text: "..." }, { label: "보관", text: "..." }]
+ *                  text 가 비어 있는 줄은 보이지 않습니다
  */
 window.CATEGORIES = [
   { id: "all", label: "전체", en: "All" },
@@ -36,7 +46,20 @@ window.PRODUCTS = [
     makerEn: "Our first social venture, made by migrant women",
     badge: "BEST",
     soldOut: false,
-    comingSoon: false
+    comingSoon: false,
+    // ↓ 스마트스토어 상품 정보를 받으면 채웁니다
+    images: [],
+    options: [],
+    shippingKrw: null,
+    description: [],
+    info: [
+      { label: "구성", text: "" },
+      { label: "중량", text: "" },
+      { label: "조리 방법", text: "" },
+      { label: "보관 방법", text: "" },
+      { label: "원재료", text: "" },
+      { label: "알레르기", text: "" }
+    ]
   },
   {
     id: "handmade-pouch",

@@ -314,6 +314,52 @@ p { max-width: 62ch; }
 .how-to-buy h3 { margin: 0 0 6px; font-size: 18px; }
 .how-to-buy p { margin: 0; color: var(--muted); font-size: 15px; }
 
+/* 상품 카드에서 상세 페이지로 가는 링크 */
+.product-img a, .product-info h3 a { color: inherit; text-decoration: none; }
+.product-img a { display: block; width: 100%; height: 100%; }
+.product-info h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- 상품 상세 (product.html) ---------- */
+.crumbs { padding-top: clamp(24px, 4vw, 40px); font-size: 14px; color: var(--muted); }
+.crumbs a { color: var(--ink); }
+.pd { padding: 20px 0 clamp(72px, 9vw, 120px); }
+.pd-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+.pd-gallery { position: sticky; top: 90px; }
+.pd-thumbs { display: flex; gap: 8px; margin-top: 8px; }
+.pd-thumbs button { width: 72px; height: 72px; padding: 0; border: 1.5px solid transparent; background: var(--img-bg); cursor: pointer; }
+.pd-thumbs button[aria-pressed="true"] { border-color: var(--ink); }
+.pd-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pd-panel h1 { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 5vw, 60px); line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
+.pd-panel .en { color: var(--muted); margin: 6px 0 0; }
+.pd-maker { margin: 14px 0 0; font-size: 16px; }
+.pd-price { font-size: 26px; font-weight: 800; margin: 18px 0 0; }
+.pd-panel .stitch { margin: 22px 0 6px; }
+.pd-options { border: 0; padding: 0; margin: 14px 0; }
+.pd-options legend { font-weight: 700; margin-bottom: 8px; }
+.pd-options label { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1.5px solid var(--line); margin-top: -1.5px; cursor: pointer; }
+.pd-options label:has(input:checked) { border-color: var(--ink); position: relative; }
+.pd-options label:has(input:disabled) { opacity: .45; cursor: default; }
+.pd-options input { accent-color: var(--thread); width: 18px; height: 18px; margin: 0; }
+.pd-options span { flex: 1; }
+.pd-actions { display: flex; gap: 8px; }
+.pd-actions .btn { flex: 1; justify-content: center; min-height: 54px; }
+.pd-notice { margin: 16px 0 0; padding: 14px 16px; background: var(--thread-soft); font-size: 14px; }
+.pd-intl { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+.pd-intl a { color: var(--ink); }
+.pd-detail h2 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 4vw, 44px); margin: 0 0 24px; }
+.pd-detail p { max-width: 720px; font-size: 17px; }
+.pd-info { margin: 32px 0 0; border-top: 1px solid var(--line); max-width: 720px; }
+.pd-info div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.pd-info dt { font-weight: 700; }
+.pd-info dd { margin: 0; color: var(--muted); }
+.pd-missing { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 6vw, 64px); margin: 0 0 12px; }
+@media (max-width: 760px) {
+  .pd-grid { grid-template-columns: 1fr; }
+  .pd-gallery { position: static; }
+  .pd-actions { flex-direction: column; }
+  .pd-info div { grid-template-columns: 1fr; gap: 4px; }
+}
+
 /* modal */
 .modal { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(0, 0, 0, .55); }
 .modal.open { display: flex; }

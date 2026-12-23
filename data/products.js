@@ -98,8 +98,8 @@ window.PRODUCTS = [
   },
   {
     id: "jerky",
-    name: "육포",
-    nameEn: "Jerky",
+    name: "육포 ‘곁’",
+    nameEn: "Jerky (working name)",
     category: "md",
     price: null,
     priceUsd: null, // 식품은 해외 판매 안 함
@@ -111,8 +111,11 @@ window.PRODUCTS = [
     soldOut: false,
     comingSoon: true,
     shippingKrw: null,
-    // 원료와 할랄 여부는 확정된 뒤에만 적습니다
-    description: ["나눠 먹기 좋은 소포장과 선물세트로 준비하고 있습니다. 원료와 표시 사항은 정해지는 대로 알려 드리겠습니다."]
+    // 이름은 가칭입니다. 원료, 원산지, 할랄 여부는 확정된 뒤에만 적습니다
+    description: [
+      "곁에 있는 사람과 나눠 먹는 육포라는 뜻을 담았습니다. ‘곁’은 가칭이라 준비하면서 바뀔 수 있습니다.",
+      "나눠 먹기 좋은 소포장과 선물세트로 준비하고 있습니다. 원재료와 표시 사항은 판매를 시작할 때 안내합니다."
+    ]
   },
   {
     id: "najeon-craft",

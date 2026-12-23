@@ -85,6 +85,7 @@
     var c = S.contact || {}, b = S.business || {}, sns = S.sns || {};
     var snsLinks = [
       sns.instagram && '<li><a href="' + sns.instagram + '" target="_blank" rel="noopener">인스타그램</a></li>',
+      sns.smartstore && '<li><a href="' + sns.smartstore + '" target="_blank" rel="noopener">네이버 스마트스토어</a></li>',
       sns.blog && '<li><a href="' + sns.blog + '" target="_blank" rel="noopener">블로그</a></li>',
       sns.kakao && '<li><a href="' + sns.kakao + '" target="_blank" rel="noopener">카카오톡 채널</a></li>'
     ].filter(Boolean).join("");

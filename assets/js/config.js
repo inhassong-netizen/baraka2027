@@ -45,7 +45,8 @@ window.SITE = {
   },
 
   sns: {
-    instagram: "",
+    instagram: "https://www.instagram.com/baraka_little_library/",
+    smartstore: "https://smartstore.naver.com/rabboggikit",
     blog: "",
     kakao: ""
   }

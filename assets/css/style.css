@@ -458,3 +458,12 @@ figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
 }
 .buy-band + .band-line > .wrap::before { display: none; }
 .pd-panel .stitch + .pd-actions { margin-top: 24px; }
+.buy-band .wrap { grid-template-columns: minmax(0, 340px) 1fr; }
+.buy-photo { display: block; overflow: hidden; }
+.buy-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .3s; }
+.buy-photo:hover img { transform: scale(1.03); }
+.buy-band .buy-price { font-size: 24px; font-weight: 800; color: var(--head); }
+@media (max-width: 560px) {
+  .buy-band .wrap { grid-template-columns: 1fr; }
+  .buy-band img { width: 100%; }
+}

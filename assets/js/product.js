@@ -109,7 +109,7 @@
 
   function draw() {
     var u = unitPrice();
-    document.getElementById("pd-price").textContent = u == null ? (smart ? "가격은 스토어에서 확인" : "가격 준비 중") : krw(u);
+    document.getElementById("pd-price").textContent = u == null ? (smart ? "가격은 스토어에서 확인" : "가격 준비 중") : krw(u) + (p.priceFrom ? "부터" : "");
     if (smart) return;
     document.getElementById("qty").textContent = state.qty;
     document.getElementById("pd-summary").innerHTML =

@@ -59,7 +59,7 @@
         '<div class="product-info">' +
         '<h3><a href="' + esc(detailUrl) + '">' + esc(p.name) + "</a></h3>" +
         '<p class="en">' + esc(p.nameEn) + "</p>" +
-        '<p class="price">' + (smart && p.price == null ? "가격은 스토어에서 확인" : krw(p.price)) + (canIntl(p) ? "<small>" + usd(p.priceUsd) + "</small>" : "") + "</p>" +
+        '<p class="price">' + (smart && p.price == null ? "가격은 스토어에서 확인" : krw(p.price) + (p.priceFrom ? "부터" : "")) + (canIntl(p) ? "<small>" + usd(p.priceUsd) + "</small>" : "") + "</p>" +
         (p.maker ? '<p class="note">' + esc(p.maker) + "</p>" : "") +
         '<div class="buy">' +
         '<a class="btn' + (smart ? " btn-naver" : "") + (blocked ? " is-disabled" : "") + '" href="' + esc(domesticUrl) + '"' + (p.imwebUrl || smart ? ' target="_blank" rel="noopener"' : "") + ">" + (smart ? "네이버에서 구매" : "국내 구매") + "</a>" +

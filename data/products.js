@@ -5,6 +5,7 @@
  *  name / nameEn : 상품명 (한국어 / 영어 — 해외 구매자에게 영어로 보입니다)
  *  category      : "food" | "md" | "craft" | "goods" 중 하나 (아래 CATEGORIES 참고)
  *  price         : 국내 판매가(원, 숫자). 모르면 null → "가격 준비 중"
+ *  priceFrom     : true 면 가격 뒤에 "부터"를 붙입니다 (맛이나 구성에 따라 값이 다를 때)
  *  priceUsd      : 해외 판매가(USD, 숫자). null 이면 해외 구매 버튼이 숨겨집니다
  *  international : 해외 배송 가능 여부. 냉장/냉동 식품 등은 false 로 두세요
  *  image         : 이미지 경로 (assets/img/... 또는 전체 URL)
@@ -39,10 +40,11 @@ window.PRODUCTS = [
     name: "이태원라볶이 밀키트",
     nameEn: "Itaewon Rabokki Meal Kit",
     category: "food",
-    price: null, // 스마트스토어 가격 확인 후 입력
+    price: 3900, // 가장 싼 맛 기준 (2026-12-23 스마트스토어 화면)
+    priceFrom: true, // "3,900원부터"로 표시
     priceUsd: null, // 식품은 해외 배송 규정 확인 전까지 해외 판매 안 함
     international: false,
-    image: "assets/img/product-rabokki.svg",
+    image: "assets/img/products/rabokki-original-egg.jpg",
     imwebUrl: "",
     smartstoreUrl: "https://smartstore.naver.com/rabboggikit",
     maker: "이주여성들이 직접 만드는 바라카의 첫 소셜벤처 상품",
@@ -51,11 +53,20 @@ window.PRODUCTS = [
     soldOut: false,
     comingSoon: false,
     // ↓ 스마트스토어 상품 정보를 받으면 채웁니다
-    images: [],
+    images: [
+      "assets/img/products/rabokki-original-egg.jpg",
+      "assets/img/products/rabokki-original.jpg",
+      "assets/img/products/rabokki-jjajang.jpg",
+      "assets/img/products/rabokki-carbonara.jpg"
+    ],
     options: [],
     shippingKrw: null,
     description: [],
     info: [
+      { label: "오리지널맛", text: "3,900원" },
+      { label: "짜장맛", text: "3,900원" },
+      { label: "불닭 까르보나맛", text: "4,500원" },
+      { label: "배송비", text: "3,000원" },
       { label: "구성", text: "" },
       { label: "중량", text: "" },
       { label: "조리 방법", text: "" },

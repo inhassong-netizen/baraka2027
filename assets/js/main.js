@@ -1,11 +1,12 @@
-/* 공통 헤더·푸터·다크 모드·서울 시각. 메뉴를 바꾸려면 NAV 배열만 고치세요. */
+/* 공통 헤더·푸터·다크 모드. cta: true 인 메뉴는 테두리 버튼으로 보입니다. 메뉴를 바꾸려면 NAV 배열만 고치세요. */
 (function () {
   var S = window.SITE || {};
   var NAV = [
     { href: "about.html", label: "소개" },
-    { href: "programs.html", label: "사업" },
+    { href: "programs.html", label: "교실과 사업" },
+    { href: "stories.html", label: "이야기" },
     { href: "shop.html", label: "숍" },
-    { href: "support.html", label: "후원" }
+    { href: "support.html", label: "후원하기", cta: true }
   ];
 
   /* 다크 모드: 저장된 선택 → 없으면 기기 설정 */
@@ -17,7 +18,7 @@
 
   var LOGO =
     '<svg viewBox="0 0 32 32" aria-hidden="true">' +
-    '<circle cx="16" cy="16" r="16" fill="#2340d8"/>' +
+    '<circle cx="16" cy="16" r="16" fill="#25389a"/>' +
     '<path d="M7 19c4-7 14-7 18 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-dasharray="3.2 3"/>' +
     '<circle cx="16" cy="12" r="2.6" fill="#fff"/></svg>';
 
@@ -40,15 +41,14 @@
     header.className = "site-header";
     header.innerHTML =
       '<div class="wrap">' +
-      '<a class="logo" href="index.html" aria-label="바라카작은도서관 홈">' + LOGO + "<b>바라카</b></a>" +
+      '<a class="logo" href="index.html" aria-label="바라카작은도서관 홈">' + LOGO + "<b>바라카작은도서관</b></a>" +
       '<nav class="nav" id="nav" aria-label="주 메뉴">' +
       NAV.map(function (n) {
-        return '<a href="' + n.href + '"' + (here === n.href ? ' aria-current="page"' : "") + ">" + n.label + "</a>";
+        return '<a' + (n.cta ? ' class="nav-cta"' : "") + ' href="' + n.href + '"' + (here === n.href ? ' aria-current="page"' : "") + ">" + n.label + "</a>";
       }).join("") +
       "</nav>" +
       '<div class="header-tools">' +
       '<button class="theme-btn" type="button"></button>' +
-      '<span class="clock"></span>' +
       "</div>" +
       '<button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false">메뉴</button>' +
       "</div>";
@@ -78,13 +78,6 @@
       paintThemeBtn();
     });
 
-    var clock = header.querySelector(".clock");
-    function tick() {
-      var t = new Date().toLocaleTimeString("ko-KR", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", hour12: false });
-      clock.textContent = "서울 " + t;
-    }
-    tick();
-    setInterval(tick, 30000);
   }
 
   var footer = document.getElementById("site-footer");
@@ -99,9 +92,8 @@
     footer.innerHTML =
       '<div class="wrap">' +
       '<h2 class="sr-only">사이트 정보</h2>' +
-      '<p class="big" aria-hidden="true">BARAKA</p>' +
       '<div class="cols">' +
-      "<div><h3>" + S.fullName + "</h3><p>" + c.address + "</p><p>" + c.addressEn + "</p></div>" +
+      "<div><h3>" + S.fullName + "</h3><p>" + (S.tagline || "") + "</p><p>" + c.address + "</p><p>" + c.addressEn + "</p></div>" +
       "<div><h3>둘러보기</h3><ul>" +
       NAV.map(function (n) { return '<li><a href="' + n.href + '">' + n.label + "</a></li>"; }).join("") +
       "</ul></div>" +

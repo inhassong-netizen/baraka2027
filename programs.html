@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>사업 | 바라카작은도서관</title>
-  <meta name="description" content="바라카작은도서관 사업: 소셜벤처 이태원라볶이, 한국어·음악·미술·컴퓨터·체육 교실, 방과 후 도움반, 협력기관">
+  <title>교실과 사업 | 바라카작은도서관</title>
+  <meta name="description" content="한국어, 방과 후, 컴퓨터, 음악, 미술, 체육 교실과 이주여성의 일자리를 만드는 이태원라볶이를 소개합니다.">
+  <meta property="og:title" content="교실과 사업 | 바라카작은도서관">
+  <meta property="og:description" content="한국어, 방과 후, 컴퓨터, 음악, 미술, 체육 교실과 이주여성의 일자리를 만드는 이태원라볶이를 소개합니다.">
   <link rel="icon" href="assets/img/favicon.svg">
   <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}</script>
   <link rel="stylesheet" href="assets/css/style.css">
@@ -14,18 +16,73 @@
 
   <main>
     <section class="page-head">
+      <div class="wrap"><h1>교실과 사업</h1><p>엄마와 아이가 함께 배우는 교실을 열고, 이주여성이 일해서 돈을 버는 소셜벤처를 운영합니다.</p></div>
+    </section>
+
+    <section class="band first" id="classes">
       <div class="wrap">
-        <h1>배우고,<br>일하고, 자리 잡기</h1>
-        <hr class="stitch">
-        <p>엄마와 아이가 함께 배우는 교실을 열고, 이주여성이 일해서 돈을 버는 소셜벤처를 운영합니다.</p>
-        <ul class="jump"><li><a href="#venture">이태원라볶이</a></li><li><a href="#classes">교실</a></li><li><a href="#partners">협력기관</a></li></ul>
+        <h2 class="sr-only">교실</h2>
+        <div class="filters" role="group" aria-label="대상으로 고르기" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">전체</button>
+          <button type="button" data-filter="mom" aria-pressed="false">엄마</button>
+          <button type="button" data-filter="kid" aria-pressed="false">아이</button>
+          <span class="count" aria-live="polite"></span>
+        </div>
+        <ul class="class-grid">
+          <li class="class-card" data-who="mom kid">
+            <div class="pocket tint-a"><img src="assets/img/classes/korean.svg" alt=""></div>
+            <p class="who">엄마와 아이</p>
+            <h3>한국어 교실</h3>
+            <p class="desc">엄마들은 회화 중심으로 배웁니다. 아이들은 교과서를 읽고 수업을 따라가는 데 필요한 말을 익힙니다. 게임을 하면서도 배웁니다.</p>
+            <dl><div><dt>대상</dt><dd>이주여성, 이주배경 아동</dd></div><div><dt>내용</dt><dd>생활 회화, 학습 언어</dd></div></dl>
+          </li>
+          <li class="class-card" data-who="kid">
+            <div class="pocket tint-b"><img src="assets/img/classes/study.svg" alt=""></div>
+            <p class="who">아이</p>
+            <h3>방과 후 도움반</h3>
+            <p class="desc">영어와 수학을 가르치고 학교 숙제를 함께 합니다.</p>
+            <dl><div><dt>대상</dt><dd>이주배경 아동</dd></div><div><dt>내용</dt><dd>영어, 수학, 과제 도움</dd></div></dl>
+          </li>
+          <li class="class-card" data-who="mom kid">
+            <div class="pocket tint-c"><img src="assets/img/classes/computer.svg" alt=""></div>
+            <p class="who">엄마와 아이</p>
+            <h3>컴퓨터 교실</h3>
+            <p class="desc">컴퓨터를 처음 다루는 법부터 기초 코딩까지 배웁니다.</p>
+            <dl><div><dt>대상</dt><dd>이주여성, 이주배경 아동</dd></div><div><dt>내용</dt><dd>컴퓨터 기초, 코딩 입문</dd></div></dl>
+          </li>
+          <li class="class-card" data-who="kid">
+            <div class="pocket tint-c"><img src="assets/img/classes/music.svg" alt=""></div>
+            <p class="who">아이</p>
+            <h3>음악 교실</h3>
+            <p class="desc">피아노를 배우며 마음을 표현합니다. 낯선 환경에서 긴장한 아이들에게 정서적인 도움이 됩니다.</p>
+            <dl><div><dt>대상</dt><dd>이주배경 아동</dd></div><div><dt>내용</dt><dd>피아노</dd></div></dl>
+          </li>
+          <li class="class-card" data-who="kid">
+            <div class="pocket tint-a"><img src="assets/img/classes/art.svg" alt=""></div>
+            <p class="who">아이</p>
+            <h3>미술 교실</h3>
+            <p class="desc">여러 재료로 그리고 만듭니다. 미술치료를 함께 하며 아이들의 이야기를 듣습니다.</p>
+            <dl><div><dt>대상</dt><dd>이주배경 아동</dd></div><div><dt>내용</dt><dd>미술, 미술치료 상담</dd></div></dl>
+          </li>
+          <li class="class-card" data-who="kid">
+            <div class="pocket tint-b"><img src="assets/img/classes/sports.svg" alt=""></div>
+            <p class="who">아이</p>
+            <h3>체육 교실</h3>
+            <p class="desc">주말마다 함께 몸을 움직이며 몸과 마음의 건강을 챙깁니다.</p>
+            <dl><div><dt>대상</dt><dd>이주배경 아동</dd></div><div><dt>시간</dt><dd>주말</dd></div></dl>
+          </li>
+        </ul>
+        <div class="ask">
+          <p>교실은 모두 창신동 바라카작은도서관에서 안내합니다. 시간과 참여 방법은 전화나 이메일로 물어봐 주세요.</p>
+          <div class="actions"><a class="btn" id="ask-tel" href="about.html#location">전화로 문의하기</a><a class="btn btn-ghost" id="ask-mail" href="about.html#location">이메일 보내기</a></div>
+        </div>
       </div>
     </section>
 
-    <section class="band band-white" id="venture">
+    <section class="band band-tint" id="venture">
       <div class="wrap venture">
         <div>
-          <h2>소셜벤처<br>이태원라볶이</h2>
+          <h2>소셜벤처 이태원라볶이</h2>
           <p>이주여성의 일자리를 만들려고 시작한 밀키트 사업입니다. 2021년 1월에 시작했고, 지금은 이주민이 만든 다른 상품도 하나씩 준비하고 있습니다.</p>
           <div class="actions"><a class="btn" href="shop.html">숍에서 구매하기</a></div>
         </div>
@@ -33,50 +90,23 @@
       </div>
     </section>
 
-    <section class="band band-dark" id="classes">
-      <div class="wrap">
-        <div class="band-title"><h2>교실</h2><p>이름을 누르면 내용이 열립니다.</p></div>
-        <div class="programs">
-          <details open>
-            <summary>한국어 교실<small>엄마와 아이</small></summary>
-            <div class="detail"><p>엄마들은 회화 중심으로 배웁니다. 아이들은 교과서를 읽고 수업을 따라가는 데 필요한 학습 언어를 배웁니다.</p>
-              <dl><dt>대상</dt><dd>이주여성, 이주배경 아동</dd></dl></div>
-          </details>
-          <details>
-            <summary>음악 교실<small>아이</small></summary>
-            <div class="detail"><p>피아노를 배우며 마음을 표현합니다. 낯선 환경에서 긴장한 아이들에게 정서적인 도움이 됩니다.</p>
-              <dl><dt>대상</dt><dd>이주배경 아동</dd><dt>내용</dt><dd>피아노</dd></dl></div>
-          </details>
-          <details>
-            <summary>미술 교실<small>아이</small></summary>
-            <div class="detail"><p>여러 재료로 그리고 만듭니다. 미술치료를 함께 하며 아이들의 이야기를 듣습니다.</p>
-              <dl><dt>대상</dt><dd>이주배경 아동</dd><dt>내용</dt><dd>미술, 미술치료 상담</dd></dl></div>
-          </details>
-          <details>
-            <summary>컴퓨터 교실<small>엄마와 아이</small></summary>
-            <div class="detail"><p>컴퓨터를 처음 다루는 법부터 기초 코딩까지 배웁니다.</p>
-              <dl><dt>대상</dt><dd>이주여성, 이주배경 아동</dd><dt>내용</dt><dd>컴퓨터 기초, 코딩 입문</dd></dl></div>
-          </details>
-          <details>
-            <summary>방과 후 도움반<small>아이</small></summary>
-            <div class="detail"><p>영어와 수학을 가르치고 학교 숙제를 함께 합니다.</p>
-              <dl><dt>대상</dt><dd>이주배경 아동</dd><dt>내용</dt><dd>영어, 수학, 과제 도움</dd></dl></div>
-          </details>
-          <details>
-            <summary>체육 교실<small>주말</small></summary>
-            <div class="detail"><p>주말마다 함께 몸을 움직이며 몸과 마음의 건강을 챙깁니다.</p>
-              <dl><dt>대상</dt><dd>이주배경 아동</dd><dt>시간</dt><dd>주말</dd></dl></div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="band band-white" id="partners">
+    <section class="band" id="partners">
       <div class="wrap">
         <div class="band-title"><h2>협력기관</h2><p>교육, 복지, 의료 분야의 기관들과 손잡고 일합니다.</p></div>
         <ul class="partners">
-          <li><img class="partner-logo" src="assets/img/partners/damunhwa.png" alt="" loading="lazy"><span>(사)함께하는다문화네트워크</span></li><li><img class="partner-logo" src="assets/img/partners/gcri.png" alt="" loading="lazy"><span>(사)글로벌상호문화연구소</span></li><li><img class="partner-logo" src="assets/img/partners/sk-happiness.png" alt="" loading="lazy"><span>SK 행복나눔재단</span></li><li><span>IMM 재단</span></li>
-          <li><img class="partner-logo" src="assets/img/partners/yongsan-eduwelfare.png" alt="" loading="lazy"><span>용산교육복지센터</span></li><li><img class="partner-logo is-tall" src="assets/img/partners/hanbitnuri.png" alt="" loading="lazy"><span>(사)한빛누리</span></li><li><img class="partner-logo" src="assets/img/partners/hopec.png" alt="" loading="lazy"><span>희망씨</span></li><li><img class="partner-logo" src="assets/img/partners/seoul-redcross.svg" alt="" loading="lazy"><span>서울적십자병원</span></li>
+          <li><img class="partner-logo" src="assets/img/partners/damunhwa.png" alt="" loading="lazy"><span>(사)함께하는다문화네트워크</span></li>
+          <li><img class="partner-logo" src="assets/img/partners/gcri.png" alt="" loading="lazy"><span>(사)글로벌상호문화연구소</span></li>
+          <li><img class="partner-logo" src="assets/img/partners/sk-happiness.png" alt="" loading="lazy"><span>SK 행복나눔재단</span></li>
+          <li><span>IMM희망재단</span></li>
+          <li><img class="partner-logo" src="assets/img/partners/yongsan-eduwelfare.png" alt="" loading="lazy"><span>용산교육복지센터</span></li>
+          <li><img class="partner-logo is-tall" src="assets/img/partners/hanbitnuri.png" alt="" loading="lazy"><span>(재)한빛누리</span></li>
+          <li><img class="partner-logo" src="assets/img/partners/hopec.png" alt="" loading="lazy"><span>희망씨</span></li>
+          <li><img class="partner-logo" src="assets/img/partners/seoul-redcross.svg" alt="" loading="lazy"><span>서울적십자병원</span></li>
+        </ul>
+        <h3 class="sub">함께해 온 기관과 단체</h3>
+        <ul class="name-list">
+          <li>국제정보기술민간협력기구</li><li>크림슨에듀케이션</li><li>용산구자원봉사센터</li><li>용산가족센터</li><li>(사)세계시민포럼</li>
+          <li>경희대학교 후마니타스 칼리지</li><li>더스페이스 프랜즈</li><li>플레이31</li><li>레미제라블</li><li>(사)점프</li>
         </ul>
       </div>
     </section>
@@ -85,5 +115,26 @@
   <footer id="site-footer"></footer>
   <script src="assets/js/config.js"></script>
   <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      var c = SITE.contact;
+      document.getElementById("ask-tel").href = "tel:" + c.phone;
+      document.getElementById("ask-mail").href = "mailto:" + c.email + "?subject=" + encodeURIComponent("[바라카] 교실 문의");
+      /* 대상별로 교실 고르기. 스크립트가 꺼져 있으면 버튼 없이 전부 보입니다 */
+      var bar = document.querySelector(".filters"), cards = document.querySelectorAll(".class-card"), count = bar.querySelector(".count");
+      bar.hidden = false;
+      function show(who) {
+        var n = 0;
+        cards.forEach(function (el) {
+          el.hidden = who !== "all" && el.dataset.who.split(" ").indexOf(who) < 0;
+          if (!el.hidden) n++;
+        });
+        bar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.filter === who); });
+        count.textContent = n + "개 교실";
+      }
+      bar.addEventListener("click", function (e) { if (e.target.dataset.filter) show(e.target.dataset.filter); });
+      show("all");
+    })();
+  </script>
 </body>
 </html>

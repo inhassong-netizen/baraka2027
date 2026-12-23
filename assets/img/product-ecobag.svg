@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="바라카작은도서관 에코백 임시 그림">
   <!-- 임시 그림: 실제 상품 사진이 오면 data/products.js 의 image 경로만 바꾸세요 -->
-  <rect width="600" height="600" fill="#E4E4DD"/>
-  <path d="M0 468H600" stroke="#2340D8" stroke-width="4" stroke-dasharray="14 10"/>
-  <ellipse cx="300" cy="462" rx="170" ry="14" fill="#000" opacity=".08"/>
+  <rect width="600" height="600" fill="#EFE8DA"/>
+  <path d="M0 468H600" stroke="#25389A" stroke-width="4" stroke-dasharray="14 10"/>
+  <ellipse cx="300" cy="462" rx="170" ry="14" fill="#1C2A63" opacity=".08"/>
   <!-- 손잡이 -->
-  <path d="M226 196V150a74 74 0 0 1 148 0v46" fill="none" stroke="#000" stroke-width="22" stroke-linecap="round"/>
+  <path d="M226 196V150a74 74 0 0 1 148 0v46" fill="none" stroke="#1C2A63" stroke-width="22" stroke-linecap="round"/>
   <path d="M226 196V150a74 74 0 0 1 148 0v46" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
   <!-- 몸판 -->
-  <path d="M150 190h300l14 266H136z" fill="#fff" stroke="#000" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M154 226h292" stroke="#000" stroke-width="4" stroke-dasharray="12 9" stroke-linecap="round"/>
+  <path d="M150 190h300l14 266H136z" fill="#fff" stroke="#1C2A63" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M154 226h292" stroke="#1C2A63" stroke-width="4" stroke-dasharray="12 9" stroke-linecap="round"/>
   <!-- 바라카 로고 인쇄 -->
-  <circle cx="300" cy="332" r="66" fill="#2340D8"/>
+  <circle cx="300" cy="332" r="66" fill="#25389A"/>
   <path d="M256 348c22-38 66-38 88 0" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="11 10"/>
   <circle cx="300" cy="308" r="12" fill="#fff"/>
   <text x="40" y="556" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="28" font-weight="600" fill="#4A4A46">사진 준비 중</text>

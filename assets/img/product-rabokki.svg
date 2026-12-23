@@ -1,31 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="이태원라볶이 밀키트 임시 그림">
   <!-- 임시 그림: 실제 상품 사진이 오면 data/products.js 의 image 경로만 바꾸세요 -->
-  <rect width="600" height="600" fill="#E4E4DD"/>
-  <path d="M0 468H600" stroke="#2340D8" stroke-width="4" stroke-dasharray="14 10"/>
-  <ellipse cx="300" cy="462" rx="190" ry="14" fill="#000" opacity=".08"/>
+  <rect width="600" height="600" fill="#EFE8DA"/>
+  <path d="M0 468H600" stroke="#25389A" stroke-width="4" stroke-dasharray="14 10"/>
+  <ellipse cx="300" cy="462" rx="190" ry="14" fill="#1C2A63" opacity=".08"/>
   <!-- 김 -->
-  <g fill="none" stroke="#2340D8" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 9">
+  <g fill="none" stroke="#25389A" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 9">
     <path d="M232 128c-14-22 14-38 0-62"/><path d="M300 118c-14-22 14-38 0-62"/><path d="M368 128c-14-22 14-38 0-62"/>
   </g>
   <!-- 냄비 -->
-  <path d="M112 236h-28a14 14 0 0 0 0 28h28M488 236h28a14 14 0 0 1 0 28h-28" fill="none" stroke="#000" stroke-width="7"/>
-  <path d="M112 216h376v150a80 80 0 0 1-80 80H192a80 80 0 0 1-80-80z" fill="#2340D8" stroke="#000" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M112 236h-28a14 14 0 0 0 0 28h28M488 236h28a14 14 0 0 1 0 28h-28" fill="none" stroke="#1C2A63" stroke-width="5"/>
+  <path d="M112 216h376v150a80 80 0 0 1-80 80H192a80 80 0 0 1-80-80z" fill="#25389A" stroke="#1C2A63" stroke-width="5" stroke-linejoin="round"/>
   <path d="M132 300H468" stroke="#fff" stroke-width="4" stroke-dasharray="14 10" opacity=".7"/>
   <!-- 라면과 떡 -->
   <clipPath id="mound"><path d="M128 216c20-60 324-60 344 0z"/></clipPath>
-  <g clip-path="url(#mound)" fill="none" stroke="#F5D547" stroke-width="9" stroke-linecap="round">
-    <rect x="120" y="150" width="360" height="70" fill="#F5D547" stroke="none" opacity=".35"/>
+  <g clip-path="url(#mound)" fill="none" stroke="#EFC65A" stroke-width="9" stroke-linecap="round">
+    <rect x="120" y="150" width="360" height="70" fill="#EFC65A" stroke="none" opacity=".35"/>
     <path d="M120 206c15-16 30 16 45 0s30 16 45 0 30 16 45 0 30 16 45 0 30 16 45 0 30 16 45 0 30 16 45 0 30 16 45 0"/>
     <path d="M120 188c15-16 30 16 45 0s30 16 45 0 30 16 45 0 30 16 45 0 30 16 45 0 30 16 45 0 30 16 45 0 30 16 45 0"/>
     <path d="M120 170c15-16 30 16 45 0s30 16 45 0 30 16 45 0 30 16 45 0 30 16 45 0 30 16 45 0 30 16 45 0 30 16 45 0"/>
   </g>
-  <g fill="#fff" stroke="#000" stroke-width="6">
+  <g fill="#fff" stroke="#1C2A63" stroke-width="6">
     <rect x="160" y="182" width="84" height="28" rx="14" transform="rotate(-10 202 196)"/>
     <rect x="356" y="182" width="84" height="28" rx="14" transform="rotate(10 398 196)"/>
   </g>
   <!-- 삶은 달걀 -->
-  <ellipse cx="300" cy="180" rx="42" ry="28" fill="#fff" stroke="#000" stroke-width="6"/>
-  <circle cx="300" cy="180" r="14" fill="#F5D547" stroke="#000" stroke-width="4"/>
-  <path d="M112 216h376" stroke="#000" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="300" cy="180" rx="42" ry="28" fill="#fff" stroke="#1C2A63" stroke-width="6"/>
+  <circle cx="300" cy="180" r="14" fill="#EFC65A" stroke="#1C2A63" stroke-width="4"/>
+  <path d="M112 216h376" stroke="#1C2A63" stroke-width="5" stroke-linecap="round"/>
   <text x="40" y="556" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="28" font-weight="600" fill="#4A4A46">사진 준비 중</text>
 </svg>

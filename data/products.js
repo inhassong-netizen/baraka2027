@@ -98,7 +98,8 @@ window.PRODUCTS = [
     price: null,
     priceUsd: null, // 식품은 해외 판매 안 함
     international: false,
-    image: "assets/img/product-jerky.svg",
+    image: "assets/img/products/jerky-thumb.jpg", // 목록에 보이는 사진
+    images: ["assets/img/product-jerky.svg"], // 상품 페이지 안에는 그림만 보입니다
     imwebUrl: "",
     maker: "소포장과 선물세트로 준비하고 있습니다",
     makerEn: "Small packs and gift sets, in preparation",

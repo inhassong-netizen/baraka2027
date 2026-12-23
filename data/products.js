@@ -3,7 +3,7 @@
  *
  *  id            : 영문/숫자 고유값
  *  name / nameEn : 상품명 (한국어 / 영어 — 해외 구매자에게 영어로 보입니다)
- *  category      : "food" | "craft" | "goods" 중 하나 (아래 CATEGORIES 참고)
+ *  category      : "food" | "md" | "craft" | "goods" 중 하나 (아래 CATEGORIES 참고)
  *  price         : 국내 판매가(원, 숫자). 모르면 null → "가격 준비 중"
  *  priceUsd      : 해외 판매가(USD, 숫자). null 이면 해외 구매 버튼이 숨겨집니다
  *  international : 해외 배송 가능 여부. 냉장/냉동 식품 등은 false 로 두세요
@@ -28,6 +28,7 @@
 window.CATEGORIES = [
   { id: "all", label: "전체", en: "All" },
   { id: "food", label: "푸드", en: "Food" },
+  { id: "md", label: "MD 구성품", en: "MD" },
   { id: "craft", label: "핸드메이드", en: "Handmade" },
   { id: "goods", label: "굿즈", en: "Goods" }
 ];
@@ -62,6 +63,62 @@ window.PRODUCTS = [
       { label: "원재료", text: "" },
       { label: "알레르기", text: "" }
     ]
+  },
+  // ↓ MD 구성품: 제안서(2026년 12월) 1쪽의 상품. 가격과 제조가 정해지면 price 를 넣고 comingSoon 을 false 로 바꿉니다
+  {
+    id: "tetrapod-keyring",
+    name: "테트라포드 키링 ‘기대’",
+    nameEn: "Tetrapod Keyring",
+    category: "md",
+    price: null,
+    priceUsd: null,
+    international: false,
+    image: "assets/img/product-tetrapod.svg",
+    imwebUrl: "",
+    maker: "서로 기대면 파도도 견딜 수 있습니다",
+    makerEn: "Leaning on each other, we can stand the waves",
+    soldOut: false,
+    comingSoon: true,
+    shippingKrw: null,
+    description: [
+      "테트라포드는 여럿이 맞물려 파도를 막습니다. 낯선 동네에서 서로 기대어 살아가는 바라카의 엄마와 아이들을 닮았습니다.",
+      "‘기대’라는 이름에는 서로 기댄다는 뜻과 내일을 기대한다는 뜻을 함께 담았습니다. 이름과 모양은 준비하면서 바뀔 수 있습니다."
+    ]
+  },
+  {
+    id: "jerky",
+    name: "육포",
+    nameEn: "Jerky",
+    category: "md",
+    price: null,
+    priceUsd: null, // 식품은 해외 판매 안 함
+    international: false,
+    image: "assets/img/product-jerky.svg",
+    imwebUrl: "",
+    maker: "소포장과 선물세트로 준비하고 있습니다",
+    makerEn: "Small packs and gift sets, in preparation",
+    soldOut: false,
+    comingSoon: true,
+    shippingKrw: null,
+    // 원료와 할랄 여부는 확정된 뒤에만 적습니다
+    description: ["나눠 먹기 좋은 소포장과 선물세트로 준비하고 있습니다. 원료와 표시 사항은 정해지는 대로 알려 드리겠습니다."]
+  },
+  {
+    id: "najeon-craft",
+    name: "자개 소품",
+    nameEn: "Mother-of-Pearl Craft",
+    category: "md",
+    price: null,
+    priceUsd: null,
+    international: false,
+    image: "assets/img/product-najeon.svg",
+    imwebUrl: "",
+    maker: "수업에서 배워 만드는 작품입니다",
+    makerEn: "Handmade in class",
+    soldOut: false,
+    comingSoon: true,
+    shippingKrw: null,
+    description: ["수업에서 배워 만든 자개 작품을 조금씩 판매할 예정입니다."]
   },
   {
     id: "handmade-pouch",

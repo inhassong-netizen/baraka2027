@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="육포 임시 그림">
+  <!-- 임시 그림: 실제 상품 사진이 오면 data/products.js 의 image 경로만 바꾸세요 -->
+  <rect width="600" height="600" fill="#EFE8DA"/>
+  <path d="M0 468H600" stroke="#25389A" stroke-width="4" stroke-dasharray="14 10"/>
+  <ellipse cx="300" cy="462" rx="180" ry="14" fill="#1C2A63" opacity=".08"/>
+  <!-- 육포 -->
+  <g fill="#B5583C" stroke="#1C2A63" stroke-width="5" stroke-linejoin="round">
+    <path d="M196 214l14-120q22-14 44 4l6 118z"/><path d="M266 214l4-146q26-12 46 6l10 142z"/><path d="M332 214l16-112q24-14 46 6l-4 108z"/>
+  </g>
+  <path d="M224 122l6 60M290 96l4 84M366 128l-4 54" stroke="#E98A5B" stroke-width="7" stroke-linecap="round"/>
+  <!-- 봉투 -->
+  <path d="M164 196h272l12 250q1 12-11 12H163q-12 0-11-12z" fill="#fff" stroke="#1C2A63" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M170 228h260" stroke="#1C2A63" stroke-width="4" stroke-dasharray="12 9" stroke-linecap="round"/>
+  <rect x="204" y="272" width="192" height="126" rx="8" fill="#EFC65A" stroke="#1C2A63" stroke-width="5"/>
+  <text x="300" y="355" text-anchor="middle" font-family="'Gowun Batang', Batang, serif" font-size="58" font-weight="700" fill="#1C2A63">육포</text>
+  <text x="40" y="556" font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="28" font-weight="600" fill="#4A4A46">사진 준비 중</text>
+</svg>

@@ -3,9 +3,9 @@
   var S = window.SITE || {};
   var NAV = [
     { href: "about.html", label: "소개" },
-    { href: "programs.html", label: "교실과 사업" },
+    { href: "programs.html", label: "교실" },
     { href: "stories.html", label: "이야기" },
-    { href: "shop.html", label: "숍" },
+    { href: "shop.html", label: "후원 가게" },
     { href: "support.html", label: "후원하기", cta: true }
   ];
 

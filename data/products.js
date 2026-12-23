@@ -63,10 +63,6 @@ window.PRODUCTS = [
     shippingKrw: null,
     description: [],
     info: [
-      { label: "오리지널맛", text: "3,900원" },
-      { label: "짜장맛", text: "3,900원" },
-      { label: "불닭 까르보나맛", text: "4,500원" },
-      { label: "배송비", text: "3,000원" },
       { label: "구성", text: "" },
       { label: "중량", text: "" },
       { label: "조리 방법", text: "" },
@@ -76,6 +72,7 @@ window.PRODUCTS = [
     ]
   },
   // ↓ MD 구성품: 제안서(2026년 12월) 1쪽의 상품. 가격과 제조가 정해지면 price 를 넣고 comingSoon 을 false 로 바꿉니다
+  //   아직 준비 중이라 한 줄 소개만 둡니다. 자세한 설명은 정해진 뒤 description 에 넣습니다
   {
     id: "tetrapod-keyring",
     name: "테트라포드 키링 ‘기대’",
@@ -91,10 +88,7 @@ window.PRODUCTS = [
     soldOut: false,
     comingSoon: true,
     shippingKrw: null,
-    description: [
-      "테트라포드는 여럿이 맞물려 파도를 막습니다. 낯선 동네에서 서로 기대어 살아가는 바라카의 엄마와 아이들을 닮았습니다.",
-      "‘기대’라는 이름에는 서로 기댄다는 뜻과 내일을 기대한다는 뜻을 함께 담았습니다. 이름과 모양은 준비하면서 바뀔 수 있습니다."
-    ]
+    description: []
   },
   {
     id: "jerky",
@@ -112,10 +106,7 @@ window.PRODUCTS = [
     comingSoon: true,
     shippingKrw: null,
     // 이름은 가칭입니다. 원료, 원산지, 할랄 여부는 확정된 뒤에만 적습니다
-    description: [
-      "곁에 있는 사람과 나눠 먹는 육포라는 뜻을 담았습니다. ‘곁’은 가칭이라 준비하면서 바뀔 수 있습니다.",
-      "나눠 먹기 좋은 소포장과 선물세트로 준비하고 있습니다. 원재료와 표시 사항은 판매를 시작할 때 안내합니다."
-    ]
+    description: []
   },
   {
     id: "najeon-craft",
@@ -132,7 +123,7 @@ window.PRODUCTS = [
     soldOut: false,
     comingSoon: true,
     shippingKrw: null,
-    description: ["수업에서 배워 만든 자개 작품을 조금씩 판매할 예정입니다."]
+    description: []
   },
   {
     id: "handmade-pouch",

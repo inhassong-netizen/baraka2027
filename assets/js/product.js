@@ -18,7 +18,7 @@
   var crumb = document.getElementById("crumb-name");
 
   if (!p) {
-    box.innerHTML = '<section class="band"><div class="wrap"><h1 class="pd-missing">상품을 찾을 수 없습니다</h1><p>주소가 바뀌었거나 판매가 끝난 상품입니다.</p><a class="btn" href="shop.html">숍으로 가기</a></div></section>';
+    box.innerHTML = '<section class="band"><div class="wrap"><h1 class="pd-missing">상품을 찾을 수 없습니다</h1><p>주소가 바뀌었거나 판매가 끝난 상품입니다.</p><a class="btn" href="shop.html">후원 가게로 가기</a></div></section>';
     if (crumb) crumb.textContent = "없는 상품";
     return;
   }
@@ -134,7 +134,7 @@
       e.preventDefault();
       var u = unitPrice();
       var lines = [
-        "바라카 숍 주문 신청",
+        "바라카 후원 가게 주문 신청",
         "",
         "상품: " + p.name,
         state.opt >= 0 ? "옵션: " + options[state.opt].name : null,

@@ -280,7 +280,7 @@ figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
 .pd { padding: 20px 0 clamp(72px, 9vw, 120px); }
 .pd-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
 .pd-gallery { position: sticky; top: 108px; }
-.pd-thumbs { display: flex; gap: 8px; margin-top: 8px; }
+.pd-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .pd-thumbs button { width: 72px; height: 72px; padding: 0; border: 1px solid transparent; background: var(--img-bg); cursor: pointer; }
 .pd-thumbs button[aria-pressed="true"] { border-color: var(--head); }
 .pd-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }

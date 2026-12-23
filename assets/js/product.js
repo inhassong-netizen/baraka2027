@@ -33,6 +33,7 @@
   var blocked = p.soldOut || p.comingSoon;
   var state = { opt: options.length ? 0 : -1, qty: 1 };
   var live = !!p.imwebUrl;
+  var smart = !live && !!p.smartstoreUrl; // 스마트스토어로 바로 연결하는 상품
 
   function unitPrice() {
     if (state.opt >= 0 && options[state.opt].price != null) return options[state.opt].price;
@@ -59,6 +60,8 @@
 
   var buyBtn = live
     ? '<a class="btn pd-buy' + (blocked ? " is-disabled" : "") + '" href="' + esc(p.imwebUrl) + '">구매하기</a>'
+    : smart
+    ? '<a class="btn btn-naver pd-buy' + (blocked ? " is-disabled" : "") + '" href="' + esc(p.smartstoreUrl) + '" target="_blank" rel="noopener">네이버 스마트스토어에서 구매하기</a>'
     : '<a class="btn pd-buy' + (blocked ? " is-disabled" : "") + '" id="order-mail" href="#">주문 신청하기</a>';
   var phoneBtn = (!live && C.phone)
     ? '<a class="btn btn-ghost pd-buy' + (blocked ? " is-disabled" : "") + '" href="tel:' + esc(C.phone.replace(/[^0-9+]/g, "")) + '">전화로 주문하기</a>'
@@ -66,6 +69,7 @@
   var notice = blocked
     ? '<p class="pd-notice">' + (p.soldOut ? "지금은 품절입니다." : "판매 준비 중인 상품입니다.") + "</p>"
     : live ? ""
+    : smart ? '<p class="pd-notice">가격과 배송비는 스마트스토어에서 확인하고 바로 결제할 수 있습니다.</p>'
     : '<p class="pd-notice">온라인 결제는 준비 중입니다. 지금은 이메일이나 전화로 주문을 받습니다. 주문 내용을 확인한 뒤 결제 방법과 배송비를 안내해 드립니다.</p>';
   var intlNote = (p.international && p.priceUsd != null)
     ? '<p class="pd-intl">Ordering from outside Korea? Use <a href="shop.html">Buy from abroad</a> on the shop page.</p>'
@@ -94,9 +98,10 @@
         (p.maker ? '<p class="pd-maker">' + esc(p.maker) + "</p>" : "") +
         '<p class="pd-price" id="pd-price"></p>' +
         '<hr class="stitch">' +
-        optHtml +
+        (smart ? "" : optHtml +
         '<div class="qty"><b>수량</b><div class="qty-ctrl"><button type="button" data-q="-1" aria-label="수량 줄이기">−</button><span id="qty" aria-live="polite">1</span><button type="button" data-q="1" aria-label="수량 늘리기">+</button></div></div>' +
         '<div class="summary" id="pd-summary"></div>' +
+        "") +
         '<div class="pd-actions">' + buyBtn + phoneBtn + "</div>" +
         notice + intlNote +
       "</div>" +
@@ -104,7 +109,8 @@
 
   function draw() {
     var u = unitPrice();
-    document.getElementById("pd-price").textContent = u == null ? "가격 준비 중" : krw(u);
+    document.getElementById("pd-price").textContent = u == null ? (smart ? "가격은 스토어에서 확인" : "가격 준비 중") : krw(u);
+    if (smart) return;
     document.getElementById("qty").textContent = state.qty;
     document.getElementById("pd-summary").innerHTML =
       "<div><span>상품 금액</span><span>" + (u == null ? "준비 중" : krw(u * state.qty)) + "</span></div>" +

@@ -416,3 +416,45 @@ figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
   .logo b { font-size: 15px; }
   .site-header .wrap { gap: 10px; }
 }
+
+/* ---------- 스마트스토어, 인스타그램 ---------- */
+.btn-naver { background: #03c75a; border-color: #03c75a; color: #0a2413; font-weight: 700; }
+.btn-naver:hover { background: #02b04f; border-color: #02b04f; color: #0a2413; }
+.btn-lg { font-size: 18px; padding: 18px 30px; }
+.ig { width: 21px; height: 21px; flex: none; }
+.btn .ig { margin-right: 8px; }
+.nav a.nav-buy { background: #03c75a; border: 1px solid #03c75a; border-radius: 999px; padding: 9px 20px; color: #0a2413; font-weight: 700; }
+.nav a.nav-buy:hover { background: #02b04f; border-color: #02b04f; }
+.nav a.nav-ig { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; color: var(--head); }
+.nav a.nav-ig .ig { width: 26px; height: 26px; }
+.nav a.nav-ig span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.nav { gap: 22px; }
+.nav a.nav-cta, .nav a.nav-buy { margin: 0 -8px 0 0; }
+.site-footer .btn { display: inline-flex; padding: 13px 22px; }
+.site-footer .btn:hover { text-decoration: none; }
+.site-footer .actions { margin-top: 20px; }
+.band-title.split .actions { margin: 0; }
+.buy-band { background: var(--thread-soft); padding: 36px 0; }
+.buy-band .wrap { display: grid; grid-template-columns: 220px 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+.buy-band img { width: 100%; }
+.buy-band h2 { font-size: clamp(27px, 3.2vw, 38px); line-height: 1.35; margin: 0; }
+.buy-band p { margin: 8px 0 0; }
+.buy-band .actions { margin-top: 22px; }
+.pd-actions:has(.btn-naver) { flex-direction: column; }
+.pd-actions .btn-naver { min-height: 60px; font-size: 18px; }
+@media (max-width: 1000px) and (min-width: 861px) { .nav { gap: 16px; } .nav a.nav-cta, .nav a.nav-buy { padding: 9px 15px; } }
+@media (max-width: 860px) {
+  .nav { gap: 0; }
+  .nav a.nav-cta, .nav a.nav-buy { margin: 12px 0 0; }
+  .nav a.nav-cta { margin-top: 18px; }
+  .nav a.nav-buy { text-align: center; font-family: var(--body); font-size: 17px; }
+  .nav a.nav-ig { margin-top: 12px; min-height: 48px; gap: 8px; border: 1px solid var(--head); border-radius: 999px; font-family: var(--body); font-size: 17px; }
+  .nav a.nav-ig span { position: static; width: auto; height: auto; clip: auto; }
+}
+@media (max-width: 560px) {
+  .buy-band .wrap { grid-template-columns: 1fr; gap: 20px; }
+  .buy-band img { width: 150px; }
+  .btn-lg { width: 100%; font-size: 17px; padding: 17px 16px; }
+}
+.buy-band + .band-line > .wrap::before { display: none; }
+.pd-panel .stitch + .pd-actions { margin-top: 24px; }

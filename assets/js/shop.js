@@ -48,7 +48,8 @@
       var state = p.soldOut ? '<span class="tag">품절</span>' : p.comingSoon ? '<span class="tag">준비 중</span>' : "";
       var badge = p.badge ? '<span class="tag left">' + esc(p.badge) + "</span>" : "";
       var detailUrl = "product.html?id=" + encodeURIComponent(p.id);
-      var domesticUrl = p.imwebUrl || detailUrl; // 아임웹 연동 전에는 상세 페이지에서 주문 신청
+      var smart = !p.imwebUrl && p.smartstoreUrl; // 스마트스토어 상품은 바로 연결
+      var domesticUrl = p.imwebUrl || p.smartstoreUrl || detailUrl; // 둘 다 없으면 상세 페이지에서 주문 신청
       var intl = canIntl(p)
         ? '<button type="button" class="btn btn-paypal' + (blocked ? " is-disabled" : "") + '" data-buy="' + esc(p.id) + '"' + (blocked ? " disabled" : "") + ">Buy from abroad</button>"
         : '<span class="korea-only">국내 배송만<br>Korea only</span>';
@@ -58,10 +59,10 @@
         '<div class="product-info">' +
         '<h3><a href="' + esc(detailUrl) + '">' + esc(p.name) + "</a></h3>" +
         '<p class="en">' + esc(p.nameEn) + "</p>" +
-        '<p class="price">' + krw(p.price) + (canIntl(p) ? "<small>" + usd(p.priceUsd) + "</small>" : "") + "</p>" +
+        '<p class="price">' + (smart && p.price == null ? "가격은 스토어에서 확인" : krw(p.price)) + (canIntl(p) ? "<small>" + usd(p.priceUsd) + "</small>" : "") + "</p>" +
         (p.maker ? '<p class="note">' + esc(p.maker) + "</p>" : "") +
         '<div class="buy">' +
-        '<a class="btn' + (blocked ? " is-disabled" : "") + '" href="' + esc(domesticUrl) + '"' + (p.imwebUrl ? ' target="_blank" rel="noopener"' : "") + ">국내 구매</a>" +
+        '<a class="btn' + (smart ? " btn-naver" : "") + (blocked ? " is-disabled" : "") + '" href="' + esc(domesticUrl) + '"' + (p.imwebUrl || smart ? ' target="_blank" rel="noopener"' : "") + ">" + (smart ? "네이버에서 구매" : "국내 구매") + "</a>" +
         intl + "</div></div></article>"
       );
     }).join("");

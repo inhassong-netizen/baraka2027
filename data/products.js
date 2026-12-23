@@ -9,6 +9,7 @@
  *  international : 해외 배송 가능 여부. 냉장/냉동 식품 등은 false 로 두세요
  *  image         : 이미지 경로 (assets/img/... 또는 전체 URL)
  *  imwebUrl      : 아임웹 상품 상세 페이지 주소. 비워 두면 쇼핑몰 메인으로 연결
+ *  smartstoreUrl : 네이버 스마트스토어 주소 (선택). 넣으면 구매 버튼이 스마트스토어로 바로 연결됩니다 (imwebUrl 이 있으면 아임웹이 우선)
  *  maker/makerEn : 만든 사람/공동체 소개 한 줄
  *  badge         : "BEST", "NEW" 등 (선택)
  *  soldOut       : true 면 품절 표시
@@ -42,6 +43,7 @@ window.PRODUCTS = [
     international: false,
     image: "assets/img/product-rabokki.svg",
     imwebUrl: "",
+    smartstoreUrl: "https://smartstore.naver.com/rabboggikit",
     maker: "이주여성들이 직접 만드는 바라카의 첫 소셜벤처 상품",
     makerEn: "Our first social venture, made by migrant women",
     badge: "BEST",
